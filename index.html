@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy | Rift Scar Games</title>
+  <meta name="description" content="Privacy Policy for all mobile games published by Rift Scar Games: what we collect, how ads, in-app purchases and leaderboards work, and how to delete your data." />
+  <meta name="robots" content="index, follow" />
+  <meta name="color-scheme" content="dark light" />
+  <style>
+    :root {
+      --bg: #070d1a;
+      --bg-glow: rgba(56, 189, 248, 0.10);
+      --surface: #0e1729;
+      --surface-2: #13203a;
+      --line: #1f3050;
+      --text: #e6edf6;
+      --muted: #9fb0c8;
+      --accent: #38bdf8;
+      --accent-2: #2dd4bf;
+      --accent-ink: #04111f;
+      --warn: #fbbf24;
+      --good: #4ade80;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    @media (prefers-color-scheme: light) {
+      :root:not([data-theme="dark"]) {
+        --bg: #f4f7fb;
+        --bg-glow: rgba(14, 165, 233, 0.10);
+        --surface: #ffffff;
+        --surface-2: #eef3f9;
+        --line: #d7e1ee;
+        --text: #0f1b2d;
+        --muted: #4a5d78;
+        --accent: #0284c7;
+        --accent-2: #0d9488;
+        --accent-ink: #ffffff;
+        --warn: #b45309;
+        --good: #15803d;
+        --shadow: 0 16px 40px rgba(15, 27, 45, 0.10);
+      }
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 85% -10%, var(--bg-glow), transparent 60%),
+        radial-gradient(900px 500px at -10% 10%, rgba(45, 212, 191, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    strong { color: var(--text); }
+
+    .skip { position: absolute; left: -9999px; top: 8px; background: var(--accent); color: var(--accent-ink); padding: 8px 14px; border-radius: 8px; z-index: 2000; }
+    .skip:focus { left: 16px; }
+
+    /* Header */
+    header.top {
+      position: sticky; top: 0; z-index: 1000;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(10px) saturate(140%);
+      -webkit-backdrop-filter: blur(10px) saturate(140%);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-inner { max-width: 1180px; margin: 0 auto; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--text); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 15px; }
+    .brand:hover { text-decoration: none; }
+    .logo {
+      width: 34px; height: 34px; border-radius: 10px; flex: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: var(--accent-ink); font-weight: 900; font-size: 15px;
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.35);
+    }
+    .top-link { font-size: 14px; font-weight: 600; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--text); white-space: nowrap; }
+    .top-link:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero { max-width: 1180px; margin: 0 auto; padding: 56px 20px 24px; }
+    .hero-card {
+      position: relative; overflow: hidden;
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line); border-radius: 22px; padding: 44px 40px; box-shadow: var(--shadow);
+    }
+    .hero-card::after {
+      content: ""; position: absolute; right: -80px; top: -80px; width: 280px; height: 280px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+    .eyebrow::before { content: ""; width: 26px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .hero h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.15; margin: 14px 0 16px; letter-spacing: -0.01em; }
+    .hero p.lead { color: var(--muted); font-size: 17px; max-width: 760px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .chip { font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--muted); }
+    .chip b { color: var(--text); font-weight: 700; }
+
+    /* At a glance */
+    .glance { max-width: 1180px; margin: 0 auto; padding: 8px 20px 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .glance-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+    .glance-card h2 { font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+    .glance-card ul { list-style: none; color: var(--muted); font-size: 15px; }
+    .glance-card li { padding: 3px 0 3px 22px; position: relative; }
+    .glance-card li::before { position: absolute; left: 0; top: 3px; font-weight: 800; }
+    .yes li::before { content: "✓"; color: var(--good); }
+    .no li::before { content: "✕"; color: #f87171; }
+    .ctrl li::before { content: "›"; color: var(--accent); font-size: 18px; top: 0; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+
+    /* Layout */
+    .layout { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 36px; align-items: start; }
+    nav.toc { position: sticky; top: 92px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 10px 18px 18px; max-height: calc(100vh - 116px); overflow: auto; }
+    nav.toc h2 { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px 4px; }
+    nav.toc ol { list-style: none; counter-reset: toc; }
+    nav.toc li { counter-increment: toc; }
+    nav.toc a { display: flex; gap: 10px; padding: 7px 10px; border-radius: 10px; color: var(--muted); font-size: 14px; line-height: 1.35; border-left: 2px solid transparent; }
+    nav.toc a::before { content: counter(toc, decimal-leading-zero); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--accent); opacity: 0.7; padding-top: 1px; }
+    nav.toc a:hover { background: var(--surface-2); color: var(--text); text-decoration: none; }
+    nav.toc a.active { background: var(--surface-2); color: var(--text); border-left-color: var(--accent); }
+    details.toc-mobile { display: none; }
+
+    main section { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 32px; margin-bottom: 18px; }
+    main h2 { font-size: 23px; line-height: 1.3; margin-bottom: 14px; display: flex; align-items: baseline; gap: 12px; }
+    main h2 .num { font-size: 13px; font-weight: 800; color: var(--accent); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+    main h3 { font-size: 17px; margin: 22px 0 8px; color: var(--text); }
+    main p { color: var(--muted); margin-bottom: 12px; }
+    main ul { color: var(--muted); margin: 6px 0 14px 4px; list-style: none; }
+    main ul li { position: relative; padding-left: 20px; margin: 6px 0; }
+    main ul li::before { content: ""; position: absolute; left: 2px; top: 11px; width: 7px; height: 7px; border-radius: 2px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    main p:last-child, main ul:last-child { margin-bottom: 0; }
+
+    .note { border: 1px solid var(--line); border-left: 4px solid var(--accent); background: var(--surface-2); padding: 14px 16px; border-radius: 12px; color: var(--muted); margin: 14px 0; font-size: 15px; }
+    .note.warn { border-left-color: var(--warn); }
+    .note strong { color: var(--text); }
+
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 12px 0 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 560px; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-2); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    td { color: var(--muted); }
+    td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+
+    .steps { counter-reset: step; list-style: none; margin: 10px 0 14px; }
+    .steps li { counter-increment: step; position: relative; padding: 2px 0 12px 44px; color: var(--muted); }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); }
+
+    .contact-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: linear-gradient(135deg, var(--surface-2), var(--surface)); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; margin-top: 12px; }
+    .contact-card .label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .contact-card .email { font-size: 19px; font-weight: 700; color: var(--text); word-break: break-all; }
+    .btn { display: inline-block; padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 15px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    .foot-inner { max-width: 1180px; margin: 0 auto; padding: 26px 20px 34px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+    .to-top { position: fixed; right: 18px; bottom: 18px; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 20px; display: grid; place-items: center; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+    .to-top.show { opacity: 1; pointer-events: auto; }
+    .to-top:hover { border-color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 20px; }
+      nav.toc { display: none; }
+      details.toc-mobile { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 18px; margin-bottom: 18px; }
+      details.toc-mobile summary { cursor: pointer; font-weight: 700; }
+      details.toc-mobile ol { margin: 10px 0 0 22px; color: var(--muted); }
+      details.toc-mobile li { margin: 5px 0; }
+      .glance { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding-top: 28px; }
+      .hero-card { padding: 28px 22px; border-radius: 18px; }
+      main section { padding: 22px 18px; }
+      main h2 { font-size: 20px; }
+      .top-inner { padding: 12px 16px; }
+      .brand span.full { display: none; }
+    }
+    @media print {
+      header.top, nav.toc, details.toc-mobile, .to-top { display: none !important; }
+      body { background: #fff; color: #000; }
+      .layout { display: block; }
+      main section, .hero-card, .glance-card { border: 1px solid #ccc; box-shadow: none; background: #fff; }
+      main p, main ul, td { color: #222; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#top" aria-label="Rift Scar Games - top of page">
+        <span class="logo" aria-hidden="true">RS</span>
+        <span>Rift Scar <span class="full">Games</span></span>
+      </a>
+      <a class="top-link" href="#delete-data">Delete my data</a>
+    </div>
+  </header>
+
+  <div id="top" class="hero">
+    <div class="hero-card">
+      <span class="eyebrow">Legal · All Games</span>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        This Privacy Policy explains how <strong>Rift Scar Games</strong> ("we", "us", "our") collects, uses, shares and
+        protects information when you play any of our mobile games (each a "Game" and together the "Games"). It applies to
+        every Game we publish on Google Play and other app stores, unless a Game links to its own specific policy.
+      </p>
+      <div class="meta">
+        <span class="chip">Effective: <b>September 28, 2026</b></span>
+        <span class="chip">Last updated: <b>September 28, 2026</b></span>
+        <span class="chip">Contact: <b>uegeneralist@gmail.com</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="glance" aria-label="Privacy at a glance">
+    <div class="glance-card yes">
+      <h2><span class="dot" style="background:var(--good)"></span>What we may collect</h2>
+      <ul>
+        <li>Device information and identifiers</li>
+        <li>Game progress, scores and settings</li>
+        <li>Player names and online game data</li>
+        <li>Crash reports and performance data</li>
+        <li>Data for features you choose to use</li>
+      </ul>
+    </div>
+    <div class="glance-card ctrl">
+      <h2><span class="dot" style="background:var(--accent-2)"></span>Why we use it</h2>
+      <ul>
+        <li>To run the Games and save progress</li>
+        <li>To show ads and support free play</li>
+        <li>To deliver in-app purchases</li>
+        <li>To fix bugs and improve the Games</li>
+        <li>To keep play fair and safe</li>
+      </ul>
+    </div>
+    <div class="glance-card ctrl">
+      <h2><span class="dot" style="background:var(--accent)"></span>Your choices</h2>
+      <ul>
+        <li>Request a copy or deletion of your data</li>
+        <li>Allow or deny app permissions in Android settings</li>
+        <li>Reset or delete your Advertising ID</li>
+        <li>Parents can require approval for purchases</li>
+        <li>Contact us any time with questions</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="layout">
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <ol>
+        <li><a href="#who-we-are">Who we are</a></li>
+        <li><a href="#information-we-collect">Information we collect</a></li>
+        <li><a href="#how-we-use">How we use information</a></li>
+        <li><a href="#advertising">Advertising</a></li>
+        <li><a href="#in-app-purchases">In-app purchases</a></li>
+        <li><a href="#leaderboards">Leaderboards and online features</a></li>
+        <li><a href="#third-parties">Third-party services</a></li>
+        <li><a href="#sharing">How we share information</a></li>
+        <li><a href="#permissions">Device permissions</a></li>
+        <li><a href="#children">Children's privacy</a></li>
+        <li><a href="#retention">Data retention</a></li>
+        <li><a href="#delete-data">Delete your data</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#transfers">International transfers</a></li>
+        <li><a href="#your-rights">Your privacy rights</a></li>
+        <li><a href="#changes">Changes to this policy</a></li>
+        <li><a href="#contact">Contact us</a></li>
+      </ol>
+    </nav>
+
+    <main id="content">
+      <details class="toc-mobile">
+        <summary>Contents</summary>
+        <ol>
+          <li><a href="#who-we-are">Who we are</a></li>
+          <li><a href="#information-we-collect">Information we collect</a></li>
+          <li><a href="#how-we-use">How we use information</a></li>
+          <li><a href="#advertising">Advertising</a></li>
+          <li><a href="#in-app-purchases">In-app purchases</a></li>
+          <li><a href="#leaderboards">Leaderboards and online features</a></li>
+          <li><a href="#third-parties">Third-party services</a></li>
+          <li><a href="#sharing">How we share information</a></li>
+          <li><a href="#permissions">Device permissions</a></li>
+          <li><a href="#children">Children's privacy</a></li>
+          <li><a href="#retention">Data retention</a></li>
+          <li><a href="#delete-data">Delete your data</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#transfers">International transfers</a></li>
+          <li><a href="#your-rights">Your privacy rights</a></li>
+          <li><a href="#changes">Changes to this policy</a></li>
+          <li><a href="#contact">Contact us</a></li>
+        </ol>
+      </details>
+
+      <section id="who-we-are">
+        <h2><span class="num">01</span>Who we are</h2>
+        <p>
+          Rift Scar Games is an independent game developer that makes games for mobile devices. We are the data controller
+          responsible for the information described in this policy. You can reach our privacy contact at
+          <a href="mailto:uegeneralist@gmail.com">uegeneralist@gmail.com</a>.
+        </p>
+        <p>
+          Our Games differ in what they offer. Not every Game uses every feature or service in this policy. For example,
+          some Games work fully offline and have no ads or leaderboards. This policy describes the most any of our Games
+          may do. A Game's Google Play listing, including its Data safety section, shows what that particular Game collects.
+        </p>
+        <p>
+          If a Game offers a feature that needs information not described here, the Game tells you when you use that
+          feature, asks for your permission where required, and uses the information only for that feature. We also update
+          this policy to cover it.
+        </p>
+      </section>
+
+      <section id="information-we-collect">
+        <h2><span class="num">02</span>Information we collect</h2>
+        <p>We collect only what we need to run the Games, show ads, process purchases and keep the Games working well.</p>
+
+        <h3>a) Information you give us</h3>
+        <ul>
+          <li><strong>Player name.</strong> The display name (call sign) you choose for leaderboards or online features.
+            Please don't use your real name or any personal information in it.</li>
+          <li><strong>Support messages.</strong> If you email us, we receive your email address and anything you include in
+            your message.</li>
+        </ul>
+
+        <h3>b) Game and usage data</h3>
+        <ul>
+          <li>Game progress, levels, scores, ranks, achievements, in-game currency balances and settings.</li>
+          <li>In-game events, such as levels started or finished, features used and session length.</li>
+          <li>Which rewarded ads you choose to watch and which items you buy in the game.</li>
+        </ul>
+
+        <h3>c) Device information and identifiers</h3>
+        <ul>
+          <li>Device model, operating system version, language, screen size, app version and network type.</li>
+          <li>Resettable identifiers such as the Google Advertising ID (AAID), app set ID, Firebase installation ID
+            and a random player ID generated by the Game.</li>
+          <li>IP address. We use it to estimate your <strong>country or region only</strong>, not your precise location.</li>
+        </ul>
+
+        <h3>d) Diagnostics</h3>
+        <ul>
+          <li>Crash reports, error logs and performance data (for example frame rate and load times), so we can find and
+            fix problems.</li>
+        </ul>
+
+        <h3>e) Purchase information</h3>
+        <ul>
+          <li>For in-app purchases we receive a transaction record from Google Play: order ID, product, price, currency,
+            date and status. <strong>We never receive or store your payment card or bank details.</strong></li>
+        </ul>
+
+        <h3>f) Feature-specific information (only if you use the feature)</h3>
+        <p>
+          Some Games may offer optional features that need extra information. We collect it only when you use the
+          feature, only with your permission where Android or the law requires it, and only for that feature. For example:
+        </p>
+        <ul>
+          <li><strong>Sign-in:</strong> if you sign in with Google Play Games or another account provider, we may receive
+            your profile name, avatar, account ID and, where you allow it, your email address.</li>
+          <li><strong>Notifications:</strong> a push token so we can send game reminders and event alerts you've agreed to
+            receive.</li>
+          <li><strong>Chat and social features:</strong> messages, friend lists or invitations you send in the Game.</li>
+          <li><strong>Camera, microphone, photos or location:</strong> only if a feature needs them, such as a profile
+            picture, voice chat or location-based events.</li>
+          <li><strong>Surveys, contests and feedback:</strong> the answers and contact details you choose to give.</li>
+        </ul>
+        <p>You can refuse or later revoke any permission in your device settings. The rest of the Game keeps working.</p>
+        <div class="note">
+          <strong>Data saved on your device.</strong> Most game progress is stored locally on your device, often encrypted.
+          It stays on your device and is removed when you uninstall the Game.
+        </div>
+      </section>
+
+      <section id="how-we-use">
+        <h2><span class="num">03</span>How we use information</h2>
+        <ul>
+          <li><strong>To run the Games:</strong> save your progress, sync online features, show leaderboards and deliver
+            items you buy or earn.</li>
+          <li><strong>To show ads:</strong> including rewarded ads that give in-game rewards, and to measure how ads perform.</li>
+          <li><strong>To process purchases:</strong> verify transactions, deliver content and restore purchases.</li>
+          <li><strong>To improve the Games:</strong> understand how features are used, balance difficulty and fix crashes
+            and bugs.</li>
+          <li><strong>To keep things fair and safe:</strong> detect cheating, fraud and abuse, and remove offensive player names.</li>
+          <li><strong>To support you:</strong> answer your questions and handle your privacy requests.</li>
+          <li><strong>To meet legal obligations:</strong> for example tax, accounting and consumer protection laws.</li>
+        </ul>
+        <h3>Legal bases (EEA, UK and Switzerland)</h3>
+        <p>
+          We process information to <strong>provide the Games you asked for</strong> (performance of a contract); for our
+          <strong>legitimate interests</strong> in running, securing and improving the Games; with your
+          <strong>consent</strong> where the law requires it, such as for personalised advertising; and to meet our
+          <strong>legal obligations</strong>. You can withdraw consent at any time.
+        </p>
+      </section>
+
+      <section id="advertising">
+        <h2><span class="num">04</span>Advertising</h2>
+        <p>
+          Many of our Games are free and supported by ads. They may show banner, interstitial and rewarded video ads from the
+          ad networks listed in <a href="#third-parties">Third-party services</a>, often through ad mediation (a service that
+          chooses which network shows each ad).
+        </p>
+        <ul>
+          <li><strong>Rewarded ads are always optional.</strong> You choose to watch one in exchange for an in-game reward,
+            such as coins.</li>
+          <li><strong>Personalised ads.</strong> Ad partners may use your Advertising ID, IP-based region and device
+            information to show ads relevant to you and to measure results. Where the law requires it (for example in the
+            EEA, UK and Switzerland, and certain US states), we ask for your consent first using a consent prompt. If you
+            decline, you'll see non-personalised ads, which are based on context rather than your interests.</li>
+          <li><strong>Change your choice.</strong> Where available, reopen the consent or privacy options in the Game's
+            settings to change your ad choices.</li>
+        </ul>
+        <h3>Control your Advertising ID on Android</h3>
+        <ol class="steps">
+          <li>Open your device <strong>Settings</strong>.</li>
+          <li>Go to <strong>Privacy › Ads</strong> (on some devices: <strong>Google › Ads</strong>).</li>
+          <li>Choose <strong>Delete advertising ID</strong> or <strong>Reset advertising ID</strong>. Ad partners can then no
+            longer use the old ID to personalise ads.</li>
+        </ol>
+      </section>
+
+      <section id="in-app-purchases">
+        <h2><span class="num">05</span>In-app purchases</h2>
+        <p>
+          Some Games let you buy virtual items such as in-game currency or ad removal with real money. All payments are
+          processed by <strong>Google Play Billing</strong> (or the billing system of the store you downloaded the Game
+          from), under that store's terms and privacy policy.
+        </p>
+        <ul>
+          <li>We only receive a transaction record, used to deliver and restore your purchase and to prevent fraud.</li>
+          <li>Virtual items have no real-world monetary value and cannot be exchanged for cash.</li>
+          <li>Refunds follow the Google Play refund policy.</li>
+          <li><strong>Parents:</strong> you can require authentication for every purchase in the Google Play Store app under
+            <em>Settings › Authentication › Require authentication for purchases</em>.</li>
+        </ul>
+      </section>
+
+      <section id="leaderboards">
+        <h2><span class="num">06</span>Leaderboards and online features</h2>
+        <p>Some Games include online leaderboards, rankings, events, achievements or cloud saves.</p>
+        <ul>
+          <li><strong>Public information.</strong> Your player name, score, rank, level and country or region may be visible
+            to other players.</li>
+          <li><strong>Choose your name carefully.</strong> Don't include personal information. We may remove or change names
+            that are offensive, impersonate others or contain personal data.</li>
+          <li><strong>Game services.</strong> Leaderboards and cloud saves may be provided by Google Play Games Services,
+            Unity Gaming Services or Google Firebase. If you sign in with Google Play Games, your Play Games profile name and
+            avatar may be used, according to your Play Games settings.</li>
+          <li><strong>Internet connection.</strong> Online features, ads and purchases need an internet connection. Offline
+            play keeps working where the Game supports it.</li>
+        </ul>
+      </section>
+
+      <section id="third-parties">
+        <h2><span class="num">07</span>Third-party services</h2>
+        <p>
+          Our Games are built with the Unity engine and, depending on the Game, may use some of the services below. Each one
+          processes data under its own privacy policy. We choose partners that commit to protecting your data. For ad
+          networks in Games that may be played by children, we only use networks that are self-certified for Google Play's
+          Families program.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Service</th><th>Purpose</th><th>Privacy policy</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Google Play Services &amp; Play Games</td><td>App delivery, sign-in, leaderboards, achievements</td><td><a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a></td></tr>
+              <tr><td>Google Play Billing</td><td>In-app purchase processing</td><td><a href="https://policies.google.com/privacy" rel="noopener" target="_blank">policies.google.com/privacy</a></td></tr>
+              <tr><td>Google Firebase</td><td>Analytics, Crashlytics, Remote Config, authentication, cloud database</td><td><a href="https://firebase.google.com/support/privacy" rel="noopener" target="_blank">firebase.google.com/support/privacy</a></td></tr>
+              <tr><td>Google AdMob</td><td>Advertising and ad mediation</td><td><a href="https://policies.google.com/technologies/ads" rel="noopener" target="_blank">policies.google.com/technologies/ads</a></td></tr>
+              <tr><td>Unity (Unity Ads, LevelPlay, Unity Gaming Services)</td><td>Game engine, advertising and ad mediation, analytics, leaderboards, cloud save</td><td><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener" target="_blank">unity.com/legal/game-player-and-app-user-privacy-policy</a></td></tr>
+              <tr><td>AppLovin (MAX)</td><td>Advertising and ad mediation</td><td><a href="https://www.applovin.com/privacy/" rel="noopener" target="_blank">applovin.com/privacy</a></td></tr>
+              <tr><td>Meta Audience Network</td><td>Advertising</td><td><a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">facebook.com/privacy/policy</a></td></tr>
+              <tr><td>Mintegral</td><td>Advertising</td><td><a href="https://www.mintegral.com/en/privacy" rel="noopener" target="_blank">mintegral.com/en/privacy</a></td></tr>
+              <tr><td>Liftoff (Vungle)</td><td>Advertising</td><td><a href="https://liftoff.io/privacy-policy/" rel="noopener" target="_blank">liftoff.io/privacy-policy</a></td></tr>
+              <tr><td>Pangle</td><td>Advertising</td><td><a href="https://www.pangleglobal.com/privacy" rel="noopener" target="_blank">pangleglobal.com/privacy</a></td></tr>
+              <tr><td>InMobi</td><td>Advertising</td><td><a href="https://www.inmobi.com/privacy-policy" rel="noopener" target="_blank">inmobi.com/privacy-policy</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Ad mediation may occasionally add or replace ad networks. Any network we use is bound by the same rules described
+          in this policy.
+        </p>
+      </section>
+
+      <section id="sharing">
+        <h2><span class="num">08</span>How we share information</h2>
+        <p><strong>We do not sell your personal information for money.</strong> We share information only:</p>
+        <ul>
+          <li><strong>With service providers</strong> who run parts of the Games for us (hosting, analytics, crash reporting,
+            leaderboards, purchases), and who may use it only to provide those services.</li>
+          <li><strong>With advertising partners</strong> so they can show and measure ads, as described in
+            <a href="#advertising">Advertising</a>.</li>
+          <li><strong>With other players</strong>, only for your public leaderboard information.</li>
+          <li><strong>For legal reasons</strong>, if required by law, or to protect the rights, safety and security of our
+            players, us or others.</li>
+          <li><strong>In a business transfer</strong>, such as a merger or sale of a Game. This policy would continue to apply
+            to your information.</li>
+        </ul>
+      </section>
+
+      <section id="permissions">
+        <h2><span class="num">09</span>Device permissions</h2>
+        <p>Our Games request only the permissions their features need. Common ones are:</p>
+        <ul>
+          <li><strong>Internet and network state:</strong> for online features, ads, purchases and analytics.</li>
+          <li><strong>Advertising ID</strong> (<code>AD_ID</code>): used by ad and analytics partners as described in
+            <a href="#advertising">Advertising</a>. Not used in Games designed for children.</li>
+          <li><strong>Billing:</strong> for in-app purchases through Google Play.</li>
+          <li><strong>Vibration:</strong> for haptic feedback. Where a Game offers it, you can turn this off in its
+            settings.</li>
+        </ul>
+        <h3>Optional permissions</h3>
+        <p>
+          A Game may ask for other permissions, such as notifications, camera, microphone, photos or location, only for a
+          feature that needs them (see <a href="#information-we-collect">Feature-specific information</a>). Android asks
+          for your approval first. You can deny the request or revoke it later in <em>Settings › Apps › [Game] ›
+          Permissions</em>, and the rest of the Game keeps working.
+        </p>
+      </section>
+
+      <section id="children">
+        <h2><span class="num">10</span>Children's privacy</h2>
+        <p>
+          Unless a Game's store listing says otherwise, our Games are made for a general audience and are not directed at
+          children under 13 (or the minimum age in your country, such as 16 in some EEA countries). We do not knowingly
+          collect personal information from children without verifiable parental consent.
+        </p>
+        <p>If a Game is designed for children, or for a mixed audience that includes children, we follow the Google Play
+          Families Policy, the US Children's Online Privacy Protection Act (COPPA), the GDPR and similar laws. In these Games:</p>
+        <ul>
+          <li>Children are shown <strong>non-personalised ads only</strong>, from Families self-certified ad networks.</li>
+          <li>We do not collect the Advertising ID or other persistent identifiers from children for advertising.</li>
+          <li>We do not use behavioural advertising or retargeting.</li>
+        </ul>
+        <div class="note warn">
+          <strong>Parents and guardians:</strong> if you believe your child has given us personal information, email
+          <a href="mailto:uegeneralist@gmail.com">uegeneralist@gmail.com</a> and we will delete it promptly.
+        </div>
+      </section>
+
+      <section id="retention">
+        <h2><span class="num">11</span>Data retention</h2>
+        <ul>
+          <li><strong>On your device:</strong> game progress stays until you uninstall the Game or reset its data.</li>
+          <li><strong>Leaderboards and cloud saves:</strong> kept while you play and for up to 24 months of inactivity, or
+            until you ask us to delete them.</li>
+          <li><strong>Analytics:</strong> kept for up to 14 months, then deleted or aggregated so it can't identify you.</li>
+          <li><strong>Crash reports:</strong> kept for up to 90 days.</li>
+          <li><strong>Support emails:</strong> kept for as long as needed to help you, then deleted within 24 months.</li>
+          <li><strong>Purchase records:</strong> kept as long as tax and accounting laws require.</li>
+        </ul>
+        <p>Third-party partners keep data according to their own retention policies.</p>
+      </section>
+
+      <section id="delete-data">
+        <h2><span class="num">12</span>Delete your data</h2>
+        <p>You can ask us to delete your data at any time, <strong>free of charge</strong>. You don't need an account.</p>
+        <ol class="steps">
+          <li><strong>Delete local data:</strong> uninstall the Game, or clear its storage in <em>Settings › Apps › [Game] ›
+            Storage › Clear storage</em>. This removes all progress saved on your device.</li>
+          <li><strong>Request deletion of online data:</strong> email
+            <a href="mailto:uegeneralist@gmail.com?subject=Data%20Deletion%20Request">uegeneralist@gmail.com</a> with the
+            subject <em>"Data Deletion Request"</em>. Include the Game's name and your player name or player ID if you know
+            it (it's often shown in the Game's settings or profile).</li>
+          <li><strong>Confirmation:</strong> we delete your leaderboard entries, cloud saves and other data linked to your
+            player ID, and ask our providers to do the same, within <strong>30 days</strong>. We'll email you when it's
+            done.</li>
+        </ol>
+        <p>
+          We may keep a small amount of data where the law requires it, such as purchase records for tax purposes, or for
+          fraud prevention. Deleting your data permanently removes your online progress, and purchased virtual items may not
+          be recoverable.
+        </p>
+      </section>
+
+      <section id="security">
+        <h2><span class="num">13</span>Security</h2>
+        <p>
+          We protect your information with reasonable technical and organisational measures. Data is encrypted in transit
+          over HTTPS/TLS, local save data is encrypted where supported, access is limited to people and services that need
+          it, and we use reputable cloud providers. No system is 100% secure, but we work to protect your information and
+          will notify you and the authorities of a data breach where the law requires it.
+        </p>
+      </section>
+
+      <section id="transfers">
+        <h2><span class="num">14</span>International transfers</h2>
+        <p>
+          Our service providers may process information in countries other than yours, including the United States. Where
+          the law requires it, these transfers are protected by appropriate safeguards, such as the European Commission's
+          Standard Contractual Clauses or equivalent mechanisms.
+        </p>
+      </section>
+
+      <section id="your-rights">
+        <h2><span class="num">15</span>Your privacy rights</h2>
+        <p>Depending on where you live, you may have the right to:</p>
+        <ul>
+          <li><strong>Access</strong> the personal information we hold about you and get a copy of it (portability).</li>
+          <li><strong>Correct</strong> inaccurate information.</li>
+          <li><strong>Delete</strong> your information (see <a href="#delete-data">Delete your data</a>).</li>
+          <li><strong>Object to</strong> or <strong>restrict</strong> certain processing, and <strong>withdraw consent</strong>
+            at any time, for example for personalised ads.</li>
+          <li><strong>Opt out of targeted advertising</strong> and of the "sharing" of personal information for cross-context
+            behavioural advertising, as defined by California (CCPA/CPRA) and other US state laws. Delete or reset your
+            Advertising ID, choose non-personalised ads in the Game's consent options, or email us.</li>
+          <li><strong>Complain</strong> to your local data protection authority.</li>
+        </ul>
+        <p>
+          To exercise any right, email <a href="mailto:uegeneralist@gmail.com">uegeneralist@gmail.com</a>. We reply within
+          30 days (45 days where US state law allows), and we may need to verify your request, for example by asking for
+          your player ID. We will not treat you differently for exercising your rights.
+        </p>
+      </section>
+
+      <section id="changes">
+        <h2><span class="num">16</span>Changes to this policy</h2>
+        <p>
+          We may update this policy as our Games, the services we use or the law change. We'll post the new version on this
+          page and update the "Last updated" date. For significant changes we may also notify you in the Game. By continuing
+          to play after an update, you acknowledge the revised policy.
+        </p>
+      </section>
+
+      <section id="contact">
+        <h2><span class="num">17</span>Contact us</h2>
+        <p>Questions, requests or concerns about your privacy? We're happy to help.</p>
+        <div class="contact-card">
+          <div>
+            <div class="label">Privacy contact · Rift Scar Games</div>
+            <div class="email">uegeneralist@gmail.com</div>
+          </div>
+          <a class="btn" href="mailto:uegeneralist@gmail.com?subject=Privacy%20Question">Email us</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="foot-inner">
+      <span>© 2026 Rift Scar Games. All rights reserved.</span>
+      <span>This page uses no cookies or trackers.</span>
+    </div>
+  </footer>
+
+  <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+
+  <script>
+    (function () {
+      var links = document.querySelectorAll('nav.toc a');
+      var toTop = document.querySelector('.to-top');
+      var onScroll = function () { toTop.classList.toggle('show', window.scrollY > 600); };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+
+      if (!('IntersectionObserver' in window)) return;
+      var byId = {};
+      links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) { a.classList.remove('active'); });
+          var link = byId[e.target.id];
+          if (link) link.classList.add('active');
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      document.querySelectorAll('main section[id]').forEach(function (s) { observer.observe(s); });
+
+      document.querySelectorAll('details.toc-mobile a').forEach(function (a) {
+        a.addEventListener('click', function () { a.closest('details').open = false; });
+      });
+    })();
+  </script>
+</body>
+</html>
